@@ -1,0 +1,9 @@
+<h1>    Detail Doctor {{ doc.name }}</h1>
+<ul>
+{% for a in liste %}
+    <li>{{ a.reason }}</li>
+{% empty %}
+    <li>liste vide</li>
+{% endfor %}
+
+</ul>

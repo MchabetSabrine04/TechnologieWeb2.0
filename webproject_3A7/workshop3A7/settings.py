@@ -20,7 +20,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-yc3ja=(qo6bs3)d_+@yezwjt_wfxkvrm+v*5wg95i7q-^t=mgw'
+SECRET_KEY = 'django-insecure-2bb^4zz3qgx!msg6fzn+bo=na96x(^c&ise*5qrplyz3ij47tv'
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
@@ -56,7 +56,7 @@ ROOT_URLCONF = 'workshop3A7.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [ BASE_DIR / "Templates"],
+        'DIRS': [BASE_DIR / 'Templates'],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -77,7 +77,7 @@ WSGI_APPLICATION = 'workshop3A7.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'sabrine_mchabet.sqlite3',
+        'NAME': BASE_DIR / '3A7.sqlite3',
     }
 }
 
@@ -125,3 +125,6 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
 AUTH_USER_MODEL= "AccountApp.User"
+LOGIN_URL = "login"
+LOGIN_REDIRECT_URL = "listepatient"
+LOGOUT_REDIRECT_URL = "login"

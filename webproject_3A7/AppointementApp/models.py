@@ -2,7 +2,6 @@ from django.db import models
 from AccountApp.models import Doctor,Patient
 from django.utils import timezone
 from django.core.exceptions import ValidationError
-
 # Create your models here.
 
 class Appointement(models.Model):
@@ -25,14 +24,12 @@ class Appointement(models.Model):
     #patient=models.ForeignKey("AccountApp.Patient",on_delete=models.CASCADE,related_name="appointements")
     patient=models.ForeignKey(Patient,on_delete=models.CASCADE,related_name="appointements")
     def clean(self):
-        modified_date = self._state.adding or (
-            Appointement.objects.filter(
-                pk=self.pk,appointment_date=self.appointment_date 
-            ).exists()
-        )
-        if modified_date and self.appointment_date <= timezone.now().date():
-            raise ValidationError("La date de l'appointment ne peut pas être dans le passé.")
-
+        super().clean()
+        if modified_date:
+            if self.appointment_date is None:
+                raise ValidationError({"appointment_date": "Veuillez renseigner une date de rendez-vous."})
+            if self.appointment_date <= timezone.localdate():
+                raise ValidationError({"appointment_date": "La date du rendez-vous doit être postérieure à aujourd'hui."})
     class Meta:
         ordering=["appointment_date"]
         constraints= [
@@ -43,4 +40,5 @@ class Appointement(models.Model):
             )
         ]
     def __str__(self):
-        return f"Rendez-vous pour le raison {self.reason} avec le docteur {self.doctor.username} le {self.appointment_date.strftime('%Y-%m-%d')}"
+        return f"le rdv est pour la raison {self.reason}"
+    

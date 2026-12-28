@@ -39,6 +39,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'AccountApp',
     'AppointementApp',
+    'rest_framework'
 ]
 
 MIDDLEWARE = [

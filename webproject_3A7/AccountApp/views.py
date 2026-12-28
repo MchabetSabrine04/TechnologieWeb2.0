@@ -5,6 +5,7 @@ from .models import Doctor,Patient
 from AppointementApp.models import Appointement
 from AppointementApp.forms import AppointmentForm
 from django.views.generic import ListView,CreateView,UpdateView,DeleteView
+from .forms import InscriptionPatientForm
 # Create your views here.
 def home(req,name):
     return HttpResponse(f"Hello {name}")
@@ -62,3 +63,9 @@ class DeleteAppointement(DeleteView):
     template_name ='accounts/confirm_rdv.html'
     def get_success_url(self):
         return reverse('listeRendezVousByPatient', args=[self.object.patient_id])
+
+class PatientCreationView(CreateView):
+    model=Patient
+    template_name='accounts/forms_patient.html'
+    form_class = InscriptionPatientForm
+    success_url = reverse_lazy('login')

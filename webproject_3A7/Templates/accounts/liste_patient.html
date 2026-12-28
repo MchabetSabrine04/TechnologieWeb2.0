@@ -1,5 +1,6 @@
 
-<h1>Liste des patients ---- welcome{% if user.is_authenticated %}, {{ user.username }} /
+<h1>Liste des patients ---- welcome{% if user.is_authenticated %} {{ user.username }} {% endif %}</h1>
+<a href="{% url 'patient_register' %}">Créer un compte patient</a>
      <form method="post" action="{% url 'logout' %}">
     {% csrf_token %}
     <button type="submit">Logout</button>

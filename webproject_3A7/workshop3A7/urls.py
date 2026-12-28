@@ -18,9 +18,11 @@ from django.contrib import admin
 from django.urls import path,include
 from rest_framework.routers import DefaultRouter
 from AccountApp.view_api import SpecialityViewSet
+from AccountApp.view_api_doctor import DoctorViewSet
 
 router = DefaultRouter()
 router.register('specialties', SpecialityViewSet)
+router.register('doctors', DoctorViewSet)
 urlpatterns = [
     path('api/', include(router.urls)),
     path('admin/', admin.site.urls),
